@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine Alert 💘</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #ff5f9e, #ffc3d9);
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      padding-top: 60px;
+      color: #333;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      width: 320px;
+      margin: auto;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+    button {
+      margin: 10px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background-color: #ff2f7a;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e6005c;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card" id="card">
+    <h2>🚨 Valentine’s Emergency 🚨</h2>
+    <p>You have been selected for a very important role.</p>
+    <p><strong>Question:</strong></p>
+    <p>Will you be MY Valentine? 😌💖</p>
+
+    <button onclick="yes()">YES BABY 😍</button>
+    <button onclick="wrong()">NO 😐</button>
+  </div>
+
+  <script>
+    function wrong() {
+      alert("WRONG ANSWER ❌😤 Try again.");
+    }
+
+    function yes() {
+      document.getElementById("card").innerHTML = `
+        <h2>🎉 CORRECT 🎉</h2>
+        <p>You chose wisely 😏</p>
+        <p>Congratulations!</p>
+        <p>You are officially:</p>
+        <p><strong>My Valentine 💘</strong></p>
+        <p>Prize includes:</p>
+        <p>💋 kisses<br>🤗 cuddles<br>🔥 spicy moments<br>👶 childish love forever</p>
+        <p>Happy Valentine’s Day, baby ❤️</p>
+      `;
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine Quiz 💘</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #ff5f9e, #ffc3d9);
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      padding-top: 50px;
+      color: #333;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      width: 360px;
+      margin: auto;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      position: relative;
+      min-height: 260px;
+    }
+    button {
+      margin: 8px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 20px;
+      background-color: #ff2f7a;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      min-width: 110px;
+    }
+    button:hover {
+      background-color: #e6005c;
+    }
+    #animation {
+      margin-top: -40px;
+      height: 120px;
+    }
+    img.animation-gif {
+      width: 120px;
+      height: auto;
+      margin: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card" id="card">
+    <h2>💖 Valentine Quiz 💖</h2>
+    <div id="animation"></div>
+    <p id="question"></p>
+    <div id="buttons"></div>
+  </div>
+
+<script>
+  const quiz = [
+    {
+      q: "When was our first meet?",
+      options: {a:"Event", b:"Club", c:"Kachapi"},
+      correct: "a"
+    },
+    {
+      q: "What was your first impression on me?",
+      options: {a:"Eyes", b:"Smile", c:"Dance"},
+      correct: "all"
+    },
+    {
+      q: "When do you convince your love to me?",
+      options: {a:"March 12", b:"March 3", c:"March 13"},
+      correct: "c"
+    },
+    {
+      q: "What was your first gift you have given me?",
+      options: {a:"Panda", b:"Earrings", c:"Heart"},
+      correct: "c"
+    },
+    {
+      q: "Our first pic?",
+      options: {a:"Kachapi", b:"Club", c:"Event"},
+      correct: "c"
+    }
+  ];
+
+  const kissGif = "https://media.giphy.com/media/l0MYC0LajbaPoEADu/giphy.gif";
+  const beatGif = "https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif";
+
+  let idx = 0;
+
+  function showAnimation(src) {
+    document.getElementById("animation").innerHTML =
+      `<img class="animation-gif" src="${src}">`;
+  }
+
+  function clearAnimation() {
+    document.getElementById("animation").innerHTML = "";
+  }
+
+  function showQuestion() {
+    clearAnimation();
+    if (idx >= quiz.length) return finishQuiz();
+
+    const data = quiz[idx];
+    document.getElementById("question").textContent = data.q;
+
+    const buttonsDiv = document.getElementById("buttons");
+    buttonsDiv.innerHTML = "";
+
+    for (let key in data.options) {
+      let btn = document.createElement("button");
+      btn.textContent = key + ") " + data.options[key];
+      btn.onclick = () => checkAnswer(key);
+      buttonsDiv.appendChild(btn);
+    }
+  }
+
+  function checkAnswer(choice) {
+    const data = quiz[idx];
+
+    // if all answers count as correct
+    if (data.correct === "all" || choice === data.correct) {
+      showAnimation(kissGif);
+    } else {
+      showAnimation(beatGif);
+    }
+
+    idx++;
+    setTimeout(showQuestion, 1800); // wait for animation
+  }
+
+  function finishQuiz() {
+    clearAnimation();
+    document.getElementById("question").textContent =
+      "🎉 You finished the quiz! 🎉";
+    document.getElementById("buttons").innerHTML =
+      "<p>You are my Valentine forever 💘</p>";
+  }
+
+  showQuestion();
+</script>
+
+</body>
+</html>
